@@ -25,6 +25,7 @@ Name | Type | Description | Notes
 **ErrorFor** | **long** | Seconds the metric must be continuously &gt;&#x3D; ErrorValue before ERROR fires. 0 means fire instantly. | [optional] 
 **ErrorKeepFiringFor** | **long** | Seconds to keep reporting ERROR after the metric drops below ErrorValue. 0 means resolve instantly. | [optional] 
 **ErrorValue** | **decimal** | ERROR threshold | 
+**MuteOnHolidays** | **bool** | Supress events on holidays | [optional] 
 **Sched** | [**MoiraScheduleData**](MoiraScheduleData.md) |  | [optional] 
 **TeamId** | **string** | ID of a Team that owns this trigger | [optional] 
 **Ttl** | **long** | When there are no metrics for trigger, Moira will switch metric to TTLState state after TTL seconds | [optional] 

@@ -49,6 +49,7 @@ namespace Moira.ApiClient.Model
         /// <param name="errorKeepFiringFor">errorKeepFiringFor</param>
         /// <param name="errorValue">errorValue</param>
         /// <param name="expression">expression</param>
+        /// <param name="muteOnHolidays">muteOnHolidays</param>
         /// <param name="pythonExpression">pythonExpression</param>
         /// <param name="sched">sched</param>
         /// <param name="teamId">teamId</param>
@@ -60,7 +61,7 @@ namespace Moira.ApiClient.Model
         /// <param name="warnKeepFiringFor">warnKeepFiringFor</param>
         /// <param name="warnValue">warnValue</param>
         [JsonConstructor]
-        public MoiraTrigger(Dictionary<string, bool> aloneMetrics, string createdBy, string id, bool muteNewMetrics, string name, List<string> patterns, List<string> tags, List<string> targets, string triggerType, string updatedBy, Option<string> clusterId = default, long? createdAt = default, Option<string> desc = default, Option<long?> errorFor = default, Option<long?> errorKeepFiringFor = default, decimal? errorValue = default, Option<string> expression = default, Option<string> pythonExpression = default, Option<MoiraScheduleData> sched = default, Option<string> teamId = default, Option<string> triggerSource = default, Option<long?> ttl = default, Option<string> ttlState = default, long? updatedAt = default, Option<long?> warnFor = default, Option<long?> warnKeepFiringFor = default, decimal? warnValue = default)
+        public MoiraTrigger(Dictionary<string, bool> aloneMetrics, string createdBy, string id, bool muteNewMetrics, string name, List<string> patterns, List<string> tags, List<string> targets, string triggerType, string updatedBy, Option<string> clusterId = default, long? createdAt = default, Option<string> desc = default, Option<long?> errorFor = default, Option<long?> errorKeepFiringFor = default, decimal? errorValue = default, Option<string> expression = default, Option<bool?> muteOnHolidays = default, Option<string> pythonExpression = default, Option<MoiraScheduleData> sched = default, Option<string> teamId = default, Option<string> triggerSource = default, Option<long?> ttl = default, Option<string> ttlState = default, long? updatedAt = default, Option<long?> warnFor = default, Option<long?> warnKeepFiringFor = default, decimal? warnValue = default)
         {
             AloneMetrics = aloneMetrics;
             CreatedBy = createdBy;
@@ -79,6 +80,7 @@ namespace Moira.ApiClient.Model
             ErrorKeepFiringForOption = errorKeepFiringFor;
             ErrorValue = errorValue;
             ExpressionOption = expression;
+            MuteOnHolidaysOption = muteOnHolidays;
             PythonExpressionOption = pythonExpression;
             SchedOption = sched;
             TeamIdOption = teamId;
@@ -245,6 +247,20 @@ namespace Moira.ApiClient.Model
         public string Expression { get { return this.ExpressionOption; } set { this.ExpressionOption = new Option<string>(value); } }
 
         /// <summary>
+        /// Used to track the state of MuteOnHolidays
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> MuteOnHolidaysOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets MuteOnHolidays
+        /// </summary>
+        /* <example>false</example> */
+        [JsonPropertyName("mute_on_holidays")]
+        public bool? MuteOnHolidays { get { return this.MuteOnHolidaysOption; } set { this.MuteOnHolidaysOption = new Option<bool?>(value); } }
+
+        /// <summary>
         /// Used to track the state of PythonExpression
         /// </summary>
         [JsonIgnore]
@@ -392,6 +408,7 @@ namespace Moira.ApiClient.Model
             sb.Append("  ErrorKeepFiringFor: ").Append(ErrorKeepFiringFor).Append("\n");
             sb.Append("  ErrorValue: ").Append(ErrorValue).Append("\n");
             sb.Append("  Expression: ").Append(Expression).Append("\n");
+            sb.Append("  MuteOnHolidays: ").Append(MuteOnHolidays).Append("\n");
             sb.Append("  PythonExpression: ").Append(PythonExpression).Append("\n");
             sb.Append("  Sched: ").Append(Sched).Append("\n");
             sb.Append("  TeamId: ").Append(TeamId).Append("\n");
@@ -456,6 +473,7 @@ namespace Moira.ApiClient.Model
             Option<long?> errorKeepFiringFor = default;
             Option<decimal?> errorValue = default;
             Option<string> expression = default;
+            Option<bool?> muteOnHolidays = default;
             Option<string> pythonExpression = default;
             Option<MoiraScheduleData> sched = default;
             Option<string> teamId = default;
@@ -532,6 +550,9 @@ namespace Moira.ApiClient.Model
                             break;
                         case "expression":
                             expression = new Option<string>(utf8JsonReader.GetString());
+                            break;
+                        case "mute_on_holidays":
+                            muteOnHolidays = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
                         case "python_expression":
                             pythonExpression = new Option<string>(utf8JsonReader.GetString());
@@ -650,6 +671,9 @@ namespace Moira.ApiClient.Model
             if (errorKeepFiringFor.IsSet && errorKeepFiringFor.Value == null)
                 throw new ArgumentNullException(nameof(errorKeepFiringFor), "Property is not nullable for class MoiraTrigger.");
 
+            if (muteOnHolidays.IsSet && muteOnHolidays.Value == null)
+                throw new ArgumentNullException(nameof(muteOnHolidays), "Property is not nullable for class MoiraTrigger.");
+
             if (triggerSource.IsSet && triggerSource.Value == null)
                 throw new ArgumentNullException(nameof(triggerSource), "Property is not nullable for class MoiraTrigger.");
 
@@ -662,7 +686,7 @@ namespace Moira.ApiClient.Model
             if (warnKeepFiringFor.IsSet && warnKeepFiringFor.Value == null)
                 throw new ArgumentNullException(nameof(warnKeepFiringFor), "Property is not nullable for class MoiraTrigger.");
 
-            return new MoiraTrigger(aloneMetrics.Value, createdBy.Value, id.Value, muteNewMetrics.Value.Value, name.Value, patterns.Value, tags.Value, targets.Value, triggerType.Value, updatedBy.Value, clusterId, createdAt.Value, desc, errorFor, errorKeepFiringFor, errorValue.Value, expression, pythonExpression, sched, teamId, triggerSource, ttl, ttlState, updatedAt.Value, warnFor, warnKeepFiringFor, warnValue.Value);
+            return new MoiraTrigger(aloneMetrics.Value, createdBy.Value, id.Value, muteNewMetrics.Value.Value, name.Value, patterns.Value, tags.Value, targets.Value, triggerType.Value, updatedBy.Value, clusterId, createdAt.Value, desc, errorFor, errorKeepFiringFor, errorValue.Value, expression, muteOnHolidays, pythonExpression, sched, teamId, triggerSource, ttl, ttlState, updatedAt.Value, warnFor, warnKeepFiringFor, warnValue.Value);
         }
 
         /// <summary>
@@ -772,6 +796,9 @@ namespace Moira.ApiClient.Model
                     writer.WriteString("expression", moiraTrigger.Expression);
                 else
                     writer.WriteNull("expression");
+
+            if (moiraTrigger.MuteOnHolidaysOption.IsSet)
+                writer.WriteBoolean("mute_on_holidays", moiraTrigger.MuteOnHolidaysOption.Value.Value);
 
             if (moiraTrigger.PythonExpressionOption.IsSet)
                 if (moiraTrigger.PythonExpressionOption.Value != null)

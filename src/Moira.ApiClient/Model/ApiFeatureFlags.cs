@@ -37,14 +37,16 @@ namespace Moira.ApiClient.Model
         /// <param name="isPlottingDefaultOn">isPlottingDefaultOn</param>
         /// <param name="isReadonlyEnabled">isReadonlyEnabled</param>
         /// <param name="isSubscriptionToAllTagsAvailable">isSubscriptionToAllTagsAvailable</param>
+        /// <param name="holidayCalendarEnabled">holidayCalendarEnabled</param>
         [JsonConstructor]
-        public ApiFeatureFlags(string celebrationMode, bool isPlottingAvailable, bool isPlottingDefaultOn, bool isReadonlyEnabled, bool isSubscriptionToAllTagsAvailable)
+        public ApiFeatureFlags(string celebrationMode, bool isPlottingAvailable, bool isPlottingDefaultOn, bool isReadonlyEnabled, bool isSubscriptionToAllTagsAvailable, Option<bool?> holidayCalendarEnabled = default)
         {
             CelebrationMode = celebrationMode;
             IsPlottingAvailable = isPlottingAvailable;
             IsPlottingDefaultOn = isPlottingDefaultOn;
             IsReadonlyEnabled = isReadonlyEnabled;
             IsSubscriptionToAllTagsAvailable = isSubscriptionToAllTagsAvailable;
+            HolidayCalendarEnabledOption = holidayCalendarEnabled;
             OnCreated();
         }
 
@@ -86,6 +88,20 @@ namespace Moira.ApiClient.Model
         public bool IsSubscriptionToAllTagsAvailable { get; set; }
 
         /// <summary>
+        /// Used to track the state of HolidayCalendarEnabled
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> HolidayCalendarEnabledOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets HolidayCalendarEnabled
+        /// </summary>
+        /* <example>false</example> */
+        [JsonPropertyName("holiday_calendar_enabled")]
+        public bool? HolidayCalendarEnabled { get { return this.HolidayCalendarEnabledOption; } set { this.HolidayCalendarEnabledOption = new Option<bool?>(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -98,6 +114,7 @@ namespace Moira.ApiClient.Model
             sb.Append("  IsPlottingDefaultOn: ").Append(IsPlottingDefaultOn).Append("\n");
             sb.Append("  IsReadonlyEnabled: ").Append(IsReadonlyEnabled).Append("\n");
             sb.Append("  IsSubscriptionToAllTagsAvailable: ").Append(IsSubscriptionToAllTagsAvailable).Append("\n");
+            sb.Append("  HolidayCalendarEnabled: ").Append(HolidayCalendarEnabled).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -140,6 +157,7 @@ namespace Moira.ApiClient.Model
             Option<bool?> isPlottingDefaultOn = default;
             Option<bool?> isReadonlyEnabled = default;
             Option<bool?> isSubscriptionToAllTagsAvailable = default;
+            Option<bool?> holidayCalendarEnabled = default;
 
             while (utf8JsonReader.Read())
             {
@@ -170,6 +188,9 @@ namespace Moira.ApiClient.Model
                             break;
                         case "isSubscriptionToAllTagsAvailable":
                             isSubscriptionToAllTagsAvailable = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
+                        case "holiday_calendar_enabled":
+                            holidayCalendarEnabled = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
                         default:
                             break;
@@ -207,7 +228,10 @@ namespace Moira.ApiClient.Model
             if (isSubscriptionToAllTagsAvailable.IsSet && isSubscriptionToAllTagsAvailable.Value == null)
                 throw new ArgumentNullException(nameof(isSubscriptionToAllTagsAvailable), "Property is not nullable for class ApiFeatureFlags.");
 
-            return new ApiFeatureFlags(celebrationMode.Value, isPlottingAvailable.Value.Value, isPlottingDefaultOn.Value.Value, isReadonlyEnabled.Value.Value, isSubscriptionToAllTagsAvailable.Value.Value);
+            if (holidayCalendarEnabled.IsSet && holidayCalendarEnabled.Value == null)
+                throw new ArgumentNullException(nameof(holidayCalendarEnabled), "Property is not nullable for class ApiFeatureFlags.");
+
+            return new ApiFeatureFlags(celebrationMode.Value, isPlottingAvailable.Value.Value, isPlottingDefaultOn.Value.Value, isReadonlyEnabled.Value.Value, isSubscriptionToAllTagsAvailable.Value.Value, holidayCalendarEnabled);
         }
 
         /// <summary>
@@ -246,6 +270,9 @@ namespace Moira.ApiClient.Model
             writer.WriteBoolean("isReadonlyEnabled", apiFeatureFlags.IsReadonlyEnabled);
 
             writer.WriteBoolean("isSubscriptionToAllTagsAvailable", apiFeatureFlags.IsSubscriptionToAllTagsAvailable);
+
+            if (apiFeatureFlags.HolidayCalendarEnabledOption.IsSet)
+                writer.WriteBoolean("holiday_calendar_enabled", apiFeatureFlags.HolidayCalendarEnabledOption.Value.Value);
         }
     }
 }
