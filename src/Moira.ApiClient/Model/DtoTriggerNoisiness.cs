@@ -53,6 +53,7 @@ namespace Moira.ApiClient.Model
         /// <param name="errorFor">Seconds the metric must be continuously &gt;&#x3D; ErrorValue before ERROR fires. 0 means fire instantly.</param>
         /// <param name="errorKeepFiringFor">Seconds to keep reporting ERROR after the metric drops below ErrorValue. 0 means resolve instantly.</param>
         /// <param name="errorValue">ERROR threshold</param>
+        /// <param name="muteOnHolidays">Supress events on holidays</param>
         /// <param name="sched">sched</param>
         /// <param name="teamId">ID of a Team that owns this trigger</param>
         /// <param name="ttl">When there are no metrics for trigger, Moira will switch metric to TTLState state after TTL seconds</param>
@@ -62,7 +63,7 @@ namespace Moira.ApiClient.Model
         /// <param name="warnKeepFiringFor">Seconds to keep reporting WARN after the metric drops below WarnValue. 0 means resolve instantly.</param>
         /// <param name="warnValue">WARN threshold</param>
         [JsonConstructor]
-        public DtoTriggerNoisiness(Dictionary<string, bool> aloneMetrics, string clusterId, string createdBy, int eventsCount, string expression, string id, bool isRemote, bool muteNewMetrics, string name, List<string> patterns, List<string> tags, List<string> targets, long throttling, string triggerSource, string triggerType, string updatedBy, string createdAt = default, Option<string> desc = default, Option<long?> errorFor = default, Option<long?> errorKeepFiringFor = default, decimal? errorValue = default, Option<MoiraScheduleData> sched = default, Option<string> teamId = default, Option<long?> ttl = default, Option<string> ttlState = default, string updatedAt = default, Option<long?> warnFor = default, Option<long?> warnKeepFiringFor = default, decimal? warnValue = default)
+        public DtoTriggerNoisiness(Dictionary<string, bool> aloneMetrics, string clusterId, string createdBy, int eventsCount, string expression, string id, bool isRemote, bool muteNewMetrics, string name, List<string> patterns, List<string> tags, List<string> targets, long throttling, string triggerSource, string triggerType, string updatedBy, string createdAt = default, Option<string> desc = default, Option<long?> errorFor = default, Option<long?> errorKeepFiringFor = default, decimal? errorValue = default, Option<bool?> muteOnHolidays = default, Option<MoiraScheduleData> sched = default, Option<string> teamId = default, Option<long?> ttl = default, Option<string> ttlState = default, string updatedAt = default, Option<long?> warnFor = default, Option<long?> warnKeepFiringFor = default, decimal? warnValue = default)
         {
             AloneMetrics = aloneMetrics;
             ClusterId = clusterId;
@@ -85,6 +86,7 @@ namespace Moira.ApiClient.Model
             ErrorForOption = errorFor;
             ErrorKeepFiringForOption = errorKeepFiringFor;
             ErrorValue = errorValue;
+            MuteOnHolidaysOption = muteOnHolidays;
             SchedOption = sched;
             TeamIdOption = teamId;
             TtlOption = ttl;
@@ -282,6 +284,21 @@ namespace Moira.ApiClient.Model
         public decimal? ErrorValue { get; set; }
 
         /// <summary>
+        /// Used to track the state of MuteOnHolidays
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> MuteOnHolidaysOption { get; private set; }
+
+        /// <summary>
+        /// Supress events on holidays
+        /// </summary>
+        /// <value>Supress events on holidays</value>
+        /* <example>false</example> */
+        [JsonPropertyName("mute_on_holidays")]
+        public bool? MuteOnHolidays { get { return this.MuteOnHolidaysOption; } set { this.MuteOnHolidaysOption = new Option<bool?>(value); } }
+
+        /// <summary>
         /// Used to track the state of Sched
         /// </summary>
         [JsonIgnore]
@@ -413,6 +430,7 @@ namespace Moira.ApiClient.Model
             sb.Append("  ErrorFor: ").Append(ErrorFor).Append("\n");
             sb.Append("  ErrorKeepFiringFor: ").Append(ErrorKeepFiringFor).Append("\n");
             sb.Append("  ErrorValue: ").Append(ErrorValue).Append("\n");
+            sb.Append("  MuteOnHolidays: ").Append(MuteOnHolidays).Append("\n");
             sb.Append("  Sched: ").Append(Sched).Append("\n");
             sb.Append("  TeamId: ").Append(TeamId).Append("\n");
             sb.Append("  Ttl: ").Append(Ttl).Append("\n");
@@ -479,6 +497,7 @@ namespace Moira.ApiClient.Model
             Option<long?> errorFor = default;
             Option<long?> errorKeepFiringFor = default;
             Option<decimal?> errorValue = default;
+            Option<bool?> muteOnHolidays = default;
             Option<MoiraScheduleData> sched = default;
             Option<string> teamId = default;
             Option<long?> ttl = default;
@@ -565,6 +584,9 @@ namespace Moira.ApiClient.Model
                             break;
                         case "error_value":
                             errorValue = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
+                            break;
+                        case "mute_on_holidays":
+                            muteOnHolidays = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
                         case "sched":
                             sched = new Option<MoiraScheduleData>(JsonSerializer.Deserialize<MoiraScheduleData>(ref utf8JsonReader, jsonSerializerOptions));
@@ -710,6 +732,9 @@ namespace Moira.ApiClient.Model
             if (errorKeepFiringFor.IsSet && errorKeepFiringFor.Value == null)
                 throw new ArgumentNullException(nameof(errorKeepFiringFor), "Property is not nullable for class DtoTriggerNoisiness.");
 
+            if (muteOnHolidays.IsSet && muteOnHolidays.Value == null)
+                throw new ArgumentNullException(nameof(muteOnHolidays), "Property is not nullable for class DtoTriggerNoisiness.");
+
             if (ttl.IsSet && ttl.Value == null)
                 throw new ArgumentNullException(nameof(ttl), "Property is not nullable for class DtoTriggerNoisiness.");
 
@@ -719,7 +744,7 @@ namespace Moira.ApiClient.Model
             if (warnKeepFiringFor.IsSet && warnKeepFiringFor.Value == null)
                 throw new ArgumentNullException(nameof(warnKeepFiringFor), "Property is not nullable for class DtoTriggerNoisiness.");
 
-            return new DtoTriggerNoisiness(aloneMetrics.Value, clusterId.Value, createdBy.Value, eventsCount.Value.Value, expression.Value, id.Value, isRemote.Value.Value, muteNewMetrics.Value.Value, name.Value, patterns.Value, tags.Value, targets.Value, throttling.Value.Value, triggerSource.Value, triggerType.Value, updatedBy.Value, createdAt.Value, desc, errorFor, errorKeepFiringFor, errorValue.Value, sched, teamId, ttl, ttlState, updatedAt.Value, warnFor, warnKeepFiringFor, warnValue.Value);
+            return new DtoTriggerNoisiness(aloneMetrics.Value, clusterId.Value, createdBy.Value, eventsCount.Value.Value, expression.Value, id.Value, isRemote.Value.Value, muteNewMetrics.Value.Value, name.Value, patterns.Value, tags.Value, targets.Value, throttling.Value.Value, triggerSource.Value, triggerType.Value, updatedBy.Value, createdAt.Value, desc, errorFor, errorKeepFiringFor, errorValue.Value, muteOnHolidays, sched, teamId, ttl, ttlState, updatedAt.Value, warnFor, warnKeepFiringFor, warnValue.Value);
         }
 
         /// <summary>
@@ -835,6 +860,9 @@ namespace Moira.ApiClient.Model
                 writer.WriteNumber("error_value", dtoTriggerNoisiness.ErrorValue.Value);
             else
                 writer.WriteNull("error_value");
+
+            if (dtoTriggerNoisiness.MuteOnHolidaysOption.IsSet)
+                writer.WriteBoolean("mute_on_holidays", dtoTriggerNoisiness.MuteOnHolidaysOption.Value.Value);
 
             if (dtoTriggerNoisiness.SchedOption.IsSet)
                 if (dtoTriggerNoisiness.SchedOption.Value != null)

@@ -3144,6 +3144,7 @@ components:
       - status
     api.FeatureFlags:
       example:
+        holiday_calendar_enabled: false
         celebrationMode: new_year
         isPlottingDefaultOn: false
         isReadonlyEnabled: false
@@ -3153,6 +3154,9 @@ components:
         celebrationMode:
           example: new_year
           type: string
+        holiday_calendar_enabled:
+          example: false
+          type: boolean
         isPlottingAvailable:
           example: true
           type: boolean
@@ -3176,6 +3180,8 @@ components:
         cluster_name: Graphite Remote Prod
         metrics_ttl: 604800
         cluster_id: default
+        grafana_datasource_id: graphite-prod
+        grafana_url: https://grafana.example.com
         trigger_source: graphite_remote
       properties:
         cluster_id:
@@ -3183,6 +3189,12 @@ components:
           type: string
         cluster_name:
           example: Graphite Remote Prod
+          type: string
+        grafana_datasource_id:
+          example: graphite-prod
+          type: string
+        grafana_url:
+          example: https://grafana.example.com
           type: string
         metrics_ttl:
           example: 604800
@@ -3214,10 +3226,14 @@ components:
         - cluster_name: Graphite Remote Prod
           metrics_ttl: 604800
           cluster_id: default
+          grafana_datasource_id: graphite-prod
+          grafana_url: https://grafana.example.com
           trigger_source: graphite_remote
         - cluster_name: Graphite Remote Prod
           metrics_ttl: 604800
           cluster_id: default
+          grafana_datasource_id: graphite-prod
+          grafana_url: https://grafana.example.com
           trigger_source: graphite_remote
         contacts:
         - help: |
@@ -3237,6 +3253,7 @@ components:
           type: webhook
           validation: "^(http|https):\\/\\/.*(moira.ru)(:[0-9]{2,5})?\\/"
         featureFlags:
+          holiday_calendar_enabled: false
           celebrationMode: new_year
           isPlottingDefaultOn: false
           isReadonlyEnabled: false
@@ -3889,6 +3906,7 @@ components:
             - name: Mon
               enabled: true
           warn_value: 500
+          mute_on_holidays: false
           name: Not enough disk space left
           updated_by: updated_by
           error_for: 0
@@ -3929,6 +3947,7 @@ components:
             - name: Mon
               enabled: true
           warn_value: 500
+          mute_on_holidays: false
           name: Not enough disk space left
           updated_by: updated_by
           error_for: 0
@@ -4000,6 +4019,7 @@ components:
               - name: Mon
                 enabled: true
             warn_value: 500
+            mute_on_holidays: false
             name: Not enough disk space left
             updated_by: updated_by
             error_for: 0
@@ -4040,6 +4060,7 @@ components:
               - name: Mon
                 enabled: true
             warn_value: 500
+            mute_on_holidays: false
             name: Not enough disk space left
             updated_by: updated_by
             error_for: 0
@@ -4086,6 +4107,7 @@ components:
               - name: Mon
                 enabled: true
             warn_value: 500
+            mute_on_holidays: false
             name: Not enough disk space left
             updated_by: updated_by
             error_for: 0
@@ -4126,6 +4148,7 @@ components:
               - name: Mon
                 enabled: true
             warn_value: 500
+            mute_on_holidays: false
             name: Not enough disk space left
             updated_by: updated_by
             error_for: 0
@@ -4248,6 +4271,15 @@ components:
       - message
     dto.Subscription:
       example:
+        any_tags: false
+        plotting:
+          theme: dark
+          enabled: true
+        team_id: 324516ed-4924-4154-a62c-eb124234fce
+        enabled: true
+        tags:
+        - server
+        - cpu
         ignore_warnings: false
         throttling: false
         ignore_recoverings: false
@@ -4260,19 +4292,11 @@ components:
             enabled: true
           - name: Mon
             enabled: true
-        any_tags: false
-        plotting:
-          theme: dark
-          enabled: true
+        mute_on_holidays: false
         id: 292516ed-4924-4154-a62c-ebe312431fce
-        team_id: 324516ed-4924-4154-a62c-eb124234fce
         user: ""
         contacts:
         - acd2db98-1659-4a2f-b227-52d71f6e3ba1
-        enabled: true
-        tags:
-        - server
-        - cpu
       properties:
         any_tags:
           example: false
@@ -4294,6 +4318,9 @@ components:
           example: false
           type: boolean
         ignore_warnings:
+          example: false
+          type: boolean
+        mute_on_holidays:
           example: false
           type: boolean
         plotting:
@@ -4331,7 +4358,16 @@ components:
     dto.SubscriptionList:
       example:
         list:
-        - ignore_warnings: false
+        - any_tags: false
+          plotting:
+            theme: dark
+            enabled: true
+          team_id: 324516ed-4924-4154-a62c-eb124234fce
+          enabled: true
+          tags:
+          - server
+          - cpu
+          ignore_warnings: false
           throttling: false
           ignore_recoverings: false
           sched:
@@ -4343,20 +4379,21 @@ components:
               enabled: true
             - name: Mon
               enabled: true
-          any_tags: false
-          plotting:
-            theme: dark
-            enabled: true
+          mute_on_holidays: false
           id: 292516ed-4924-4154-a62c-ebe312431fce
-          team_id: 324516ed-4924-4154-a62c-eb124234fce
           user: ""
           contacts:
           - acd2db98-1659-4a2f-b227-52d71f6e3ba1
+        - any_tags: false
+          plotting:
+            theme: dark
+            enabled: true
+          team_id: 324516ed-4924-4154-a62c-eb124234fce
           enabled: true
           tags:
           - server
           - cpu
-        - ignore_warnings: false
+          ignore_warnings: false
           throttling: false
           ignore_recoverings: false
           sched:
@@ -4368,19 +4405,11 @@ components:
               enabled: true
             - name: Mon
               enabled: true
-          any_tags: false
-          plotting:
-            theme: dark
-            enabled: true
+          mute_on_holidays: false
           id: 292516ed-4924-4154-a62c-ebe312431fce
-          team_id: 324516ed-4924-4154-a62c-eb124234fce
           user: ""
           contacts:
           - acd2db98-1659-4a2f-b227-52d71f6e3ba1
-          enabled: true
-          tags:
-          - server
-          - cpu
       properties:
         list:
           items:
@@ -4392,7 +4421,16 @@ components:
     dto.TagStatistics:
       example:
         subscriptions:
-        - ignore_warnings: false
+        - any_tags: false
+          plotting:
+            theme: dark
+            enabled: true
+          team_id: 324516ed-4924-4154-a62c-eb124234fce
+          enabled: true
+          tags:
+          - server
+          - cpu
+          ignore_warnings: false
           throttling: false
           ignore_recoverings: false
           sched:
@@ -4404,20 +4442,21 @@ components:
               enabled: true
             - name: Mon
               enabled: true
-          any_tags: false
-          plotting:
-            theme: dark
-            enabled: true
+          mute_on_holidays: false
           id: 292516ed-4924-4154-a62c-ebe312431fce
-          team_id: 324516ed-4924-4154-a62c-eb124234fce
           user: ""
           contacts:
           - acd2db98-1659-4a2f-b227-52d71f6e3ba1
+        - any_tags: false
+          plotting:
+            theme: dark
+            enabled: true
+          team_id: 324516ed-4924-4154-a62c-eb124234fce
           enabled: true
           tags:
           - server
           - cpu
-        - ignore_warnings: false
+          ignore_warnings: false
           throttling: false
           ignore_recoverings: false
           sched:
@@ -4429,19 +4468,11 @@ components:
               enabled: true
             - name: Mon
               enabled: true
-          any_tags: false
-          plotting:
-            theme: dark
-            enabled: true
+          mute_on_holidays: false
           id: 292516ed-4924-4154-a62c-ebe312431fce
-          team_id: 324516ed-4924-4154-a62c-eb124234fce
           user: ""
           contacts:
           - acd2db98-1659-4a2f-b227-52d71f6e3ba1
-          enabled: true
-          tags:
-          - server
-          - cpu
         name: cpu
         triggers:
         - bcba82f5-48cf-44c0-b7d6-e1d32c64a88c
@@ -4483,7 +4514,16 @@ components:
       example:
         list:
         - subscriptions:
-          - ignore_warnings: false
+          - any_tags: false
+            plotting:
+              theme: dark
+              enabled: true
+            team_id: 324516ed-4924-4154-a62c-eb124234fce
+            enabled: true
+            tags:
+            - server
+            - cpu
+            ignore_warnings: false
             throttling: false
             ignore_recoverings: false
             sched:
@@ -4495,20 +4535,21 @@ components:
                 enabled: true
               - name: Mon
                 enabled: true
-            any_tags: false
-            plotting:
-              theme: dark
-              enabled: true
+            mute_on_holidays: false
             id: 292516ed-4924-4154-a62c-ebe312431fce
-            team_id: 324516ed-4924-4154-a62c-eb124234fce
             user: ""
             contacts:
             - acd2db98-1659-4a2f-b227-52d71f6e3ba1
+          - any_tags: false
+            plotting:
+              theme: dark
+              enabled: true
+            team_id: 324516ed-4924-4154-a62c-eb124234fce
             enabled: true
             tags:
             - server
             - cpu
-          - ignore_warnings: false
+            ignore_warnings: false
             throttling: false
             ignore_recoverings: false
             sched:
@@ -4520,24 +4561,25 @@ components:
                 enabled: true
               - name: Mon
                 enabled: true
-            any_tags: false
-            plotting:
-              theme: dark
-              enabled: true
+            mute_on_holidays: false
             id: 292516ed-4924-4154-a62c-ebe312431fce
-            team_id: 324516ed-4924-4154-a62c-eb124234fce
             user: ""
             contacts:
             - acd2db98-1659-4a2f-b227-52d71f6e3ba1
-            enabled: true
-            tags:
-            - server
-            - cpu
           name: cpu
           triggers:
           - bcba82f5-48cf-44c0-b7d6-e1d32c64a88c
         - subscriptions:
-          - ignore_warnings: false
+          - any_tags: false
+            plotting:
+              theme: dark
+              enabled: true
+            team_id: 324516ed-4924-4154-a62c-eb124234fce
+            enabled: true
+            tags:
+            - server
+            - cpu
+            ignore_warnings: false
             throttling: false
             ignore_recoverings: false
             sched:
@@ -4549,20 +4591,21 @@ components:
                 enabled: true
               - name: Mon
                 enabled: true
-            any_tags: false
-            plotting:
-              theme: dark
-              enabled: true
+            mute_on_holidays: false
             id: 292516ed-4924-4154-a62c-ebe312431fce
-            team_id: 324516ed-4924-4154-a62c-eb124234fce
             user: ""
             contacts:
             - acd2db98-1659-4a2f-b227-52d71f6e3ba1
+          - any_tags: false
+            plotting:
+              theme: dark
+              enabled: true
+            team_id: 324516ed-4924-4154-a62c-eb124234fce
             enabled: true
             tags:
             - server
             - cpu
-          - ignore_warnings: false
+            ignore_warnings: false
             throttling: false
             ignore_recoverings: false
             sched:
@@ -4574,19 +4617,11 @@ components:
                 enabled: true
               - name: Mon
                 enabled: true
-            any_tags: false
-            plotting:
-              theme: dark
-              enabled: true
+            mute_on_holidays: false
             id: 292516ed-4924-4154-a62c-ebe312431fce
-            team_id: 324516ed-4924-4154-a62c-eb124234fce
             user: ""
             contacts:
             - acd2db98-1659-4a2f-b227-52d71f6e3ba1
-            enabled: true
-            tags:
-            - server
-            - cpu
           name: cpu
           triggers:
           - bcba82f5-48cf-44c0-b7d6-e1d32c64a88c
@@ -4718,7 +4753,16 @@ components:
     dto.TeamSettings:
       example:
         subscriptions:
-        - ignore_warnings: false
+        - any_tags: false
+          plotting:
+            theme: dark
+            enabled: true
+          team_id: 324516ed-4924-4154-a62c-eb124234fce
+          enabled: true
+          tags:
+          - server
+          - cpu
+          ignore_warnings: false
           throttling: false
           ignore_recoverings: false
           sched:
@@ -4730,20 +4774,21 @@ components:
               enabled: true
             - name: Mon
               enabled: true
-          any_tags: false
-          plotting:
-            theme: dark
-            enabled: true
+          mute_on_holidays: false
           id: 292516ed-4924-4154-a62c-ebe312431fce
-          team_id: 324516ed-4924-4154-a62c-eb124234fce
           user: ""
           contacts:
           - acd2db98-1659-4a2f-b227-52d71f6e3ba1
+        - any_tags: false
+          plotting:
+            theme: dark
+            enabled: true
+          team_id: 324516ed-4924-4154-a62c-eb124234fce
           enabled: true
           tags:
           - server
           - cpu
-        - ignore_warnings: false
+          ignore_warnings: false
           throttling: false
           ignore_recoverings: false
           sched:
@@ -4755,19 +4800,11 @@ components:
               enabled: true
             - name: Mon
               enabled: true
-          any_tags: false
-          plotting:
-            theme: dark
-            enabled: true
+          mute_on_holidays: false
           id: 292516ed-4924-4154-a62c-ebe312431fce
-          team_id: 324516ed-4924-4154-a62c-eb124234fce
           user: ""
           contacts:
           - acd2db98-1659-4a2f-b227-52d71f6e3ba1
-          enabled: true
-          tags:
-          - server
-          - cpu
         team_id: d5d98eb3-ee18-4f75-9364-244f67e23b54
         contacts:
         - score:
@@ -4919,6 +4956,7 @@ components:
           - name: Mon
             enabled: true
         warn_value: 500
+        mute_on_holidays: false
         name: Not enough disk space left
         updated_by: updated_by
         error_for: 0
@@ -4982,6 +5020,10 @@ components:
           type: boolean
         mute_new_metrics:
           description: "If true, first event NODATA → OK will be omitted"
+          example: false
+          type: boolean
+        mute_on_holidays:
+          description: Supress events on holidays
           example: false
           type: boolean
         name:
@@ -5322,6 +5364,7 @@ components:
             - name: Mon
               enabled: true
           warn_value: 5000
+          mute_on_holidays: false
           name: Not enough disk space left
           updated_by: updated_by
           error_for: 0
@@ -5398,6 +5441,7 @@ components:
           - name: Mon
             enabled: true
         warn_value: 500
+        mute_on_holidays: false
         name: Not enough disk space left
         updated_by: updated_by
         error_for: 0
@@ -5461,6 +5505,10 @@ components:
           type: boolean
         mute_new_metrics:
           description: "If true, first event NODATA → OK will be omitted"
+          example: false
+          type: boolean
+        mute_on_holidays:
+          description: Supress events on holidays
           example: false
           type: boolean
         name:
@@ -5601,6 +5649,7 @@ components:
           - name: Mon
             enabled: true
         warn_value: 500
+        mute_on_holidays: false
         name: Not enough disk space left
         updated_by: updated_by
         error_for: 0
@@ -5667,6 +5716,10 @@ components:
           type: boolean
         mute_new_metrics:
           description: "If true, first event NODATA → OK will be omitted"
+          example: false
+          type: boolean
+        mute_on_holidays:
+          description: Supress events on holidays
           example: false
           type: boolean
         name:
@@ -5817,6 +5870,7 @@ components:
             - name: Mon
               enabled: true
           warn_value: 500
+          mute_on_holidays: false
           name: Not enough disk space left
           updated_by: updated_by
           error_for: 0
@@ -5859,6 +5913,7 @@ components:
             - name: Mon
               enabled: true
           warn_value: 500
+          mute_on_holidays: false
           name: Not enough disk space left
           updated_by: updated_by
           error_for: 0
@@ -5936,6 +5991,7 @@ components:
             - name: Mon
               enabled: true
           warn_value: 5000
+          mute_on_holidays: false
           name: Not enough disk space left
           updated_by: updated_by
           error_for: 0
@@ -6018,6 +6074,7 @@ components:
             - name: Mon
               enabled: true
           warn_value: 5000
+          mute_on_holidays: false
           name: Not enough disk space left
           updated_by: updated_by
           error_for: 0
@@ -6115,7 +6172,16 @@ components:
       example:
         auth_enabled: true
         subscriptions:
-        - ignore_warnings: false
+        - any_tags: false
+          plotting:
+            theme: dark
+            enabled: true
+          team_id: 324516ed-4924-4154-a62c-eb124234fce
+          enabled: true
+          tags:
+          - server
+          - cpu
+          ignore_warnings: false
           throttling: false
           ignore_recoverings: false
           sched:
@@ -6127,20 +6193,21 @@ components:
               enabled: true
             - name: Mon
               enabled: true
-          any_tags: false
-          plotting:
-            theme: dark
-            enabled: true
+          mute_on_holidays: false
           id: 292516ed-4924-4154-a62c-ebe312431fce
-          team_id: 324516ed-4924-4154-a62c-eb124234fce
           user: ""
           contacts:
           - acd2db98-1659-4a2f-b227-52d71f6e3ba1
+        - any_tags: false
+          plotting:
+            theme: dark
+            enabled: true
+          team_id: 324516ed-4924-4154-a62c-eb124234fce
           enabled: true
           tags:
           - server
           - cpu
-        - ignore_warnings: false
+          ignore_warnings: false
           throttling: false
           ignore_recoverings: false
           sched:
@@ -6152,19 +6219,11 @@ components:
               enabled: true
             - name: Mon
               enabled: true
-          any_tags: false
-          plotting:
-            theme: dark
-            enabled: true
+          mute_on_holidays: false
           id: 292516ed-4924-4154-a62c-ebe312431fce
-          team_id: 324516ed-4924-4154-a62c-eb124234fce
           user: ""
           contacts:
           - acd2db98-1659-4a2f-b227-52d71f6e3ba1
-          enabled: true
-          tags:
-          - server
-          - cpu
         role: user
         login: john
         contacts:
@@ -6738,6 +6797,15 @@ components:
       - trigger
     moira.SubscriptionData:
       example:
+        any_tags: false
+        plotting:
+          theme: dark
+          enabled: true
+        team_id: 324516ed-4924-4154-a62c-eb124234fce
+        enabled: true
+        tags:
+        - server
+        - cpu
         ignore_warnings: false
         throttling: false
         ignore_recoverings: false
@@ -6750,19 +6818,11 @@ components:
             enabled: true
           - name: Mon
             enabled: true
-        any_tags: false
-        plotting:
-          theme: dark
-          enabled: true
+        mute_on_holidays: false
         id: 292516ed-4924-4154-a62c-ebe312431fce
-        team_id: 324516ed-4924-4154-a62c-eb124234fce
         user: ""
         contacts:
         - acd2db98-1659-4a2f-b227-52d71f6e3ba1
-        enabled: true
-        tags:
-        - server
-        - cpu
       properties:
         any_tags:
           example: false
@@ -6784,6 +6844,9 @@ components:
           example: false
           type: boolean
         ignore_warnings:
+          example: false
+          type: boolean
+        mute_on_holidays:
           example: false
           type: boolean
         plotting:
@@ -6855,6 +6918,7 @@ components:
           - name: Mon
             enabled: true
         warn_value: 5000
+        mute_on_holidays: false
         name: Not enough disk space left
         updated_by: updated_by
         error_for: 0
@@ -6899,6 +6963,9 @@ components:
           example: 292516ed-4924-4154-a62c-ebe312431fce
           type: string
         mute_new_metrics:
+          example: false
+          type: boolean
+        mute_on_holidays:
           example: false
           type: boolean
         name:
@@ -7022,6 +7089,7 @@ components:
           - name: Mon
             enabled: true
         warn_value: 5000
+        mute_on_holidays: false
         name: Not enough disk space left
         updated_by: updated_by
         error_for: 0
@@ -7110,6 +7178,9 @@ components:
         last_check:
           $ref: "#/components/schemas/moira.CheckData"
         mute_new_metrics:
+          example: false
+          type: boolean
+        mute_on_holidays:
           example: false
           type: boolean
         name:

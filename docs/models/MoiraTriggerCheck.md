@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **ErrorKeepFiringFor** | **long** |  | [optional] 
 **ErrorValue** | **decimal** |  | 
 **Expression** | **string** |  | [optional] 
+**MuteOnHolidays** | **bool** |  | [optional] 
 **PythonExpression** | **string** |  | [optional] 
 **Sched** | [**MoiraScheduleData**](MoiraScheduleData.md) |  | [optional] 
 **TeamId** | **string** |  | [optional] 

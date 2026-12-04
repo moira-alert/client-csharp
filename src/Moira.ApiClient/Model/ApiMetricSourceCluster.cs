@@ -36,13 +36,17 @@ namespace Moira.ApiClient.Model
         /// <param name="clusterName">clusterName</param>
         /// <param name="metricsTtl">metricsTtl</param>
         /// <param name="triggerSource">triggerSource</param>
+        /// <param name="grafanaDatasourceId">grafanaDatasourceId</param>
+        /// <param name="grafanaUrl">grafanaUrl</param>
         [JsonConstructor]
-        public ApiMetricSourceCluster(string clusterId, string clusterName, int metricsTtl, string triggerSource)
+        public ApiMetricSourceCluster(string clusterId, string clusterName, int metricsTtl, string triggerSource, Option<string> grafanaDatasourceId = default, Option<string> grafanaUrl = default)
         {
             ClusterId = clusterId;
             ClusterName = clusterName;
             MetricsTtl = metricsTtl;
             TriggerSource = triggerSource;
+            GrafanaDatasourceIdOption = grafanaDatasourceId;
+            GrafanaUrlOption = grafanaUrl;
             OnCreated();
         }
 
@@ -77,6 +81,34 @@ namespace Moira.ApiClient.Model
         public string TriggerSource { get; set; }
 
         /// <summary>
+        /// Used to track the state of GrafanaDatasourceId
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string> GrafanaDatasourceIdOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets GrafanaDatasourceId
+        /// </summary>
+        /* <example>graphite-prod</example> */
+        [JsonPropertyName("grafana_datasource_id")]
+        public string GrafanaDatasourceId { get { return this.GrafanaDatasourceIdOption; } set { this.GrafanaDatasourceIdOption = new Option<string>(value); } }
+
+        /// <summary>
+        /// Used to track the state of GrafanaUrl
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string> GrafanaUrlOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets GrafanaUrl
+        /// </summary>
+        /* <example>https://grafana.example.com</example> */
+        [JsonPropertyName("grafana_url")]
+        public string GrafanaUrl { get { return this.GrafanaUrlOption; } set { this.GrafanaUrlOption = new Option<string>(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -88,6 +120,8 @@ namespace Moira.ApiClient.Model
             sb.Append("  ClusterName: ").Append(ClusterName).Append("\n");
             sb.Append("  MetricsTtl: ").Append(MetricsTtl).Append("\n");
             sb.Append("  TriggerSource: ").Append(TriggerSource).Append("\n");
+            sb.Append("  GrafanaDatasourceId: ").Append(GrafanaDatasourceId).Append("\n");
+            sb.Append("  GrafanaUrl: ").Append(GrafanaUrl).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -129,6 +163,8 @@ namespace Moira.ApiClient.Model
             Option<string> clusterName = default;
             Option<int?> metricsTtl = default;
             Option<string> triggerSource = default;
+            Option<string> grafanaDatasourceId = default;
+            Option<string> grafanaUrl = default;
 
             while (utf8JsonReader.Read())
             {
@@ -156,6 +192,12 @@ namespace Moira.ApiClient.Model
                             break;
                         case "trigger_source":
                             triggerSource = new Option<string>(utf8JsonReader.GetString());
+                            break;
+                        case "grafana_datasource_id":
+                            grafanaDatasourceId = new Option<string>(utf8JsonReader.GetString());
+                            break;
+                        case "grafana_url":
+                            grafanaUrl = new Option<string>(utf8JsonReader.GetString());
                             break;
                         default:
                             break;
@@ -187,7 +229,13 @@ namespace Moira.ApiClient.Model
             if (triggerSource.IsSet && triggerSource.Value == null)
                 throw new ArgumentNullException(nameof(triggerSource), "Property is not nullable for class ApiMetricSourceCluster.");
 
-            return new ApiMetricSourceCluster(clusterId.Value, clusterName.Value, metricsTtl.Value.Value, triggerSource.Value);
+            if (grafanaDatasourceId.IsSet && grafanaDatasourceId.Value == null)
+                throw new ArgumentNullException(nameof(grafanaDatasourceId), "Property is not nullable for class ApiMetricSourceCluster.");
+
+            if (grafanaUrl.IsSet && grafanaUrl.Value == null)
+                throw new ArgumentNullException(nameof(grafanaUrl), "Property is not nullable for class ApiMetricSourceCluster.");
+
+            return new ApiMetricSourceCluster(clusterId.Value, clusterName.Value, metricsTtl.Value.Value, triggerSource.Value, grafanaDatasourceId, grafanaUrl);
         }
 
         /// <summary>
@@ -223,6 +271,12 @@ namespace Moira.ApiClient.Model
             if (apiMetricSourceCluster.TriggerSource == null)
                 throw new ArgumentNullException(nameof(apiMetricSourceCluster.TriggerSource), "Property is required for class ApiMetricSourceCluster.");
 
+            if (apiMetricSourceCluster.GrafanaDatasourceIdOption.IsSet && apiMetricSourceCluster.GrafanaDatasourceId == null)
+                throw new ArgumentNullException(nameof(apiMetricSourceCluster.GrafanaDatasourceId), "Property is required for class ApiMetricSourceCluster.");
+
+            if (apiMetricSourceCluster.GrafanaUrlOption.IsSet && apiMetricSourceCluster.GrafanaUrl == null)
+                throw new ArgumentNullException(nameof(apiMetricSourceCluster.GrafanaUrl), "Property is required for class ApiMetricSourceCluster.");
+
             writer.WriteString("cluster_id", apiMetricSourceCluster.ClusterId);
 
             writer.WriteString("cluster_name", apiMetricSourceCluster.ClusterName);
@@ -230,6 +284,12 @@ namespace Moira.ApiClient.Model
             writer.WriteNumber("metrics_ttl", apiMetricSourceCluster.MetricsTtl);
 
             writer.WriteString("trigger_source", apiMetricSourceCluster.TriggerSource);
+
+            if (apiMetricSourceCluster.GrafanaDatasourceIdOption.IsSet)
+                writer.WriteString("grafana_datasource_id", apiMetricSourceCluster.GrafanaDatasourceId);
+
+            if (apiMetricSourceCluster.GrafanaUrlOption.IsSet)
+                writer.WriteString("grafana_url", apiMetricSourceCluster.GrafanaUrl);
         }
     }
 }

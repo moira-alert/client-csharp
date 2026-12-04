@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **User** | **string** |  | 
 **IgnoreRecoverings** | **bool** |  | [optional] 
 **IgnoreWarnings** | **bool** |  | [optional] 
+**MuteOnHolidays** | **bool** |  | [optional] 
 **Sched** | [**MoiraScheduleData**](MoiraScheduleData.md) |  | 
 
 [[Back to Model list]](../../README.md#documentation-for-models) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to README]](../../README.md)

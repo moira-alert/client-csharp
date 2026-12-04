@@ -43,9 +43,10 @@ namespace Moira.ApiClient.Model
         /// <param name="user">user</param>
         /// <param name="ignoreRecoverings">ignoreRecoverings</param>
         /// <param name="ignoreWarnings">ignoreWarnings</param>
+        /// <param name="muteOnHolidays">muteOnHolidays</param>
         /// <param name="sched">sched</param>
         [JsonConstructor]
-        public DtoSubscription(bool anyTags, List<string> contacts, bool enabled, string id, MoiraPlottingData plotting, List<string> tags, string teamId, bool throttling, string user, Option<bool?> ignoreRecoverings = default, Option<bool?> ignoreWarnings = default, MoiraScheduleData sched = default)
+        public DtoSubscription(bool anyTags, List<string> contacts, bool enabled, string id, MoiraPlottingData plotting, List<string> tags, string teamId, bool throttling, string user, Option<bool?> ignoreRecoverings = default, Option<bool?> ignoreWarnings = default, Option<bool?> muteOnHolidays = default, MoiraScheduleData sched = default)
         {
             AnyTags = anyTags;
             Contacts = contacts;
@@ -58,6 +59,7 @@ namespace Moira.ApiClient.Model
             User = user;
             IgnoreRecoveringsOption = ignoreRecoverings;
             IgnoreWarningsOption = ignoreWarnings;
+            MuteOnHolidaysOption = muteOnHolidays;
             Sched = sched;
             OnCreated();
         }
@@ -154,6 +156,20 @@ namespace Moira.ApiClient.Model
         public bool? IgnoreWarnings { get { return this.IgnoreWarningsOption; } set { this.IgnoreWarningsOption = new Option<bool?>(value); } }
 
         /// <summary>
+        /// Used to track the state of MuteOnHolidays
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> MuteOnHolidaysOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets MuteOnHolidays
+        /// </summary>
+        /* <example>false</example> */
+        [JsonPropertyName("mute_on_holidays")]
+        public bool? MuteOnHolidays { get { return this.MuteOnHolidaysOption; } set { this.MuteOnHolidaysOption = new Option<bool?>(value); } }
+
+        /// <summary>
         /// Gets or Sets Sched
         /// </summary>
         [JsonPropertyName("sched")]
@@ -178,6 +194,7 @@ namespace Moira.ApiClient.Model
             sb.Append("  User: ").Append(User).Append("\n");
             sb.Append("  IgnoreRecoverings: ").Append(IgnoreRecoverings).Append("\n");
             sb.Append("  IgnoreWarnings: ").Append(IgnoreWarnings).Append("\n");
+            sb.Append("  MuteOnHolidays: ").Append(MuteOnHolidays).Append("\n");
             sb.Append("  Sched: ").Append(Sched).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -227,6 +244,7 @@ namespace Moira.ApiClient.Model
             Option<string> user = default;
             Option<bool?> ignoreRecoverings = default;
             Option<bool?> ignoreWarnings = default;
+            Option<bool?> muteOnHolidays = default;
             Option<MoiraScheduleData> sched = default;
 
             while (utf8JsonReader.Read())
@@ -276,6 +294,9 @@ namespace Moira.ApiClient.Model
                             break;
                         case "ignore_warnings":
                             ignoreWarnings = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
+                        case "mute_on_holidays":
+                            muteOnHolidays = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
                         case "sched":
                             sched = new Option<MoiraScheduleData>(JsonSerializer.Deserialize<MoiraScheduleData>(ref utf8JsonReader, jsonSerializerOptions));
@@ -349,7 +370,10 @@ namespace Moira.ApiClient.Model
             if (ignoreWarnings.IsSet && ignoreWarnings.Value == null)
                 throw new ArgumentNullException(nameof(ignoreWarnings), "Property is not nullable for class DtoSubscription.");
 
-            return new DtoSubscription(anyTags.Value.Value, contacts.Value, enabled.Value.Value, id.Value, plotting.Value, tags.Value, teamId.Value, throttling.Value.Value, user.Value, ignoreRecoverings, ignoreWarnings, sched.Value);
+            if (muteOnHolidays.IsSet && muteOnHolidays.Value == null)
+                throw new ArgumentNullException(nameof(muteOnHolidays), "Property is not nullable for class DtoSubscription.");
+
+            return new DtoSubscription(anyTags.Value.Value, contacts.Value, enabled.Value.Value, id.Value, plotting.Value, tags.Value, teamId.Value, throttling.Value.Value, user.Value, ignoreRecoverings, ignoreWarnings, muteOnHolidays, sched.Value);
         }
 
         /// <summary>
@@ -417,6 +441,9 @@ namespace Moira.ApiClient.Model
 
             if (dtoSubscription.IgnoreWarningsOption.IsSet)
                 writer.WriteBoolean("ignore_warnings", dtoSubscription.IgnoreWarningsOption.Value.Value);
+
+            if (dtoSubscription.MuteOnHolidaysOption.IsSet)
+                writer.WriteBoolean("mute_on_holidays", dtoSubscription.MuteOnHolidaysOption.Value.Value);
 
             if (dtoSubscription.Sched != null)
             {
